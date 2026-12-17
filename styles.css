@@ -1,0 +1,311 @@
+/*
+ * YouTube Title Only
+ *
+ * Every rule is scoped so that it is active by default (before the content
+ * script has read storage) and switches off when <html> carries
+ *   data-yt-hide-thumbnails="off"  -> extension paused
+ *   data-yt-title-only="off"       -> keep channel / views / details
+ *
+ * Never target the main player (#movie_player, ytd-player,
+ * .html5-video-container, video.html5-main-video), its controls, or the watch
+ * page's own metadata (ytd-watch-metadata, #below, ytd-comments).
+ */
+
+/* ------------------------------------------------------------------------ */
+/* 1. Thumbnails in video, playlist and Shorts cards                         */
+/* ------------------------------------------------------------------------ */
+
+:root:not([data-yt-hide-thumbnails="off"]) ytd-thumbnail,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-playlist-thumbnail,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-moving-thumbnail-renderer,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-rich-grid-media > #dismissible > #thumbnail,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-playlist-panel-video-renderer #thumbnail-container,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-notification-renderer .thumbnail-container,
+:root:not([data-yt-hide-thumbnails="off"]) yt-thumbnail-view-model,
+:root:not([data-yt-hide-thumbnails="off"]) yt-collection-thumbnail-view-model,
+:root:not([data-yt-hide-thumbnails="off"]) .yt-lockup-view-model-wiz__content-image,
+:root:not([data-yt-hide-thumbnails="off"]) .yt-lockup-view-model__content-image,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-reel-item-renderer ytd-thumbnail,
+:root:not([data-yt-hide-thumbnails="off"]) .shortsLockupViewModelHostThumbnailContainer,
+:root:not([data-yt-hide-thumbnails="off"]) .shortsLockupViewModelHostThumbnailParentContainer:not(:has(.shortsLockupViewModelHostInlineMetadata)),
+:root:not([data-yt-hide-thumbnails="off"]) ytm-reel-item-renderer .reel-item-thumbnail-wrapper,
+:root:not([data-yt-hide-thumbnails="off"]) ytm-media-item .media-item-thumbnail-container,
+:root:not([data-yt-hide-thumbnails="off"]) ytm-video-with-context-renderer .media-item-thumbnail-container,
+:root:not([data-yt-hide-thumbnails="off"]) ytm-compact-video-renderer .compact-media-item-image,
+:root:not([data-yt-hide-thumbnails="off"]) ytm-playlist-video-renderer .compact-media-item-image {
+  display: none !important;
+}
+
+/* Hover previews (inline autoplay) and thumbnail hover overlays. */
+:root:not([data-yt-hide-thumbnails="off"]) ytd-video-preview,
+:root:not([data-yt-hide-thumbnails="off"]) #video-preview,
+:root:not([data-yt-hide-thumbnails="off"]) #mouseover-overlay,
+:root:not([data-yt-hide-thumbnails="off"]) #hover-overlays {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------------------ */
+/* 2. Player overlays: end screens, video wall, cued poster, scrub preview   */
+/*    Only background images are stripped; the player itself is untouched.  */
+/* ------------------------------------------------------------------------ */
+
+:root:not([data-yt-hide-thumbnails="off"]) .ytp-videowall-still-image,
+:root:not([data-yt-hide-thumbnails="off"]) .ytp-modern-videowall-still-image {
+  background-image: none !important;
+  background-color: #181818 !important;
+}
+
+/* Without an image the wall is blank until hover, so keep its titles visible. */
+:root:not([data-yt-hide-thumbnails="off"]) .ytp-videowall-still-info-content,
+:root:not([data-yt-hide-thumbnails="off"]) .ytp-modern-videowall-still-info-content {
+  opacity: 1 !important;
+}
+
+:root:not([data-yt-hide-thumbnails="off"]) .ytp-ce-covering-image {
+  background-image: none !important;
+  background-color: #181818 !important;
+}
+
+:root:not([data-yt-hide-thumbnails="off"]) .ytp-autonav-endscreen-upnext-thumbnail {
+  background-image: none !important;
+  background-color: #181818 !important;
+}
+
+:root:not([data-yt-hide-thumbnails="off"]) .ytp-cued-thumbnail-overlay-image {
+  background-image: none !important;
+  background-color: #000 !important;
+}
+
+/* Seek-bar hover preview: hide the frame image, keep the timestamp text. */
+:root:not([data-yt-hide-thumbnails="off"]) .ytp-tooltip-bg {
+  background-image: none !important;
+  display: none !important;
+}
+
+:root:not([data-yt-hide-thumbnails="off"]) .ytp-storyboard-framepreview {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------------------ */
+/* 3. Layout: collapse thumbnail space and let text take the full width      */
+/* ------------------------------------------------------------------------ */
+
+:root:not([data-yt-hide-thumbnails="off"]) ytd-video-renderer .text-wrapper,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-compact-video-renderer .details,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-playlist-video-renderer #meta,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-playlist-panel-video-renderer #meta,
+:root:not([data-yt-hide-thumbnails="off"]) .yt-lockup-view-model-wiz__metadata,
+:root:not([data-yt-hide-thumbnails="off"]) .yt-lockup-view-model__metadata,
+:root:not([data-yt-hide-thumbnails="off"]) ytm-media-item .details,
+:root:not([data-yt-hide-thumbnails="off"]) ytm-compact-video-renderer .compact-media-item-metadata,
+:root:not([data-yt-hide-thumbnails="off"]) ytm-playlist-video-renderer .compact-media-item-metadata {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-top: 0 !important;
+}
+
+/* Titles were spaced away from the (now hidden) thumbnail above them. */
+:root:not([data-yt-hide-thumbnails="off"]) ytd-rich-grid-media #details,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-rich-grid-media h3,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-grid-video-renderer #details,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-grid-video-renderer h3,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-reel-item-renderer #details,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-video-renderer #title-wrapper,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-video-renderer h3,
+:root:not([data-yt-hide-thumbnails="off"]) .yt-lockup-metadata-view-model-wiz__heading-reset,
+:root:not([data-yt-hide-thumbnails="off"]) .yt-lockup-metadata-view-model__heading-reset,
+:root:not([data-yt-hide-thumbnails="off"]) .shortsLockupViewModelHostOutsideMetadata {
+  margin-top: 0 !important;
+}
+
+/* Inline Shorts titles were overlaid on the image; put them back in flow. */
+:root:not([data-yt-hide-thumbnails="off"]) .shortsLockupViewModelHostThumbnailParentContainer:has(.shortsLockupViewModelHostInlineMetadata) {
+  aspect-ratio: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+}
+
+:root:not([data-yt-hide-thumbnails="off"]) .shortsLockupViewModelHostInlineMetadata {
+  position: static !important;
+  padding: 0 !important;
+  background: none !important;
+  color: var(--yt-spec-text-primary, inherit) !important;
+}
+
+/* Equal-height cards within each home / subscriptions grid row. */
+:root:not([data-yt-hide-thumbnails="off"]) ytd-rich-item-renderer > #content {
+  height: 100%;
+}
+
+/* ------------------------------------------------------------------------ */
+/* 4. Card styling                                                           */
+/* ------------------------------------------------------------------------ */
+
+:root:not([data-yt-hide-thumbnails="off"]) ytd-rich-grid-media,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-rich-item-renderer yt-lockup-view-model,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-rich-item-renderer ytm-shorts-lockup-view-model-v2,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-rich-item-renderer .yt-lockup-view-model-wiz,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-rich-item-renderer .yt-lockup-view-model,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-rich-item-renderer .shortsLockupViewModelHost,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-grid-video-renderer,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-reel-item-renderer {
+  box-sizing: border-box;
+  height: 100%;
+}
+
+:root:not([data-yt-hide-thumbnails="off"]) ytd-rich-grid-media,
+:root:not([data-yt-hide-thumbnails="off"]) .yt-lockup-view-model-wiz,
+:root:not([data-yt-hide-thumbnails="off"]) .yt-lockup-view-model,
+:root:not([data-yt-hide-thumbnails="off"]) .shortsLockupViewModelHost,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-video-renderer,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-compact-video-renderer,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-grid-video-renderer,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-playlist-video-renderer,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-reel-item-renderer,
+:root:not([data-yt-hide-thumbnails="off"]) ytm-media-item,
+:root:not([data-yt-hide-thumbnails="off"]) ytm-compact-video-renderer,
+:root:not([data-yt-hide-thumbnails="off"]) ytm-playlist-video-renderer {
+  box-sizing: border-box;
+  padding: 12px 14px !important;
+  border: 1px solid var(--yt-spec-10-percent-layer, rgba(128, 128, 128, 0.22)) !important;
+  border-radius: 12px !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+:root:not([data-yt-hide-thumbnails="off"]) ytd-rich-grid-media:hover,
+:root:not([data-yt-hide-thumbnails="off"]) .yt-lockup-view-model-wiz:hover,
+:root:not([data-yt-hide-thumbnails="off"]) .yt-lockup-view-model:hover,
+:root:not([data-yt-hide-thumbnails="off"]) .shortsLockupViewModelHost:hover,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-video-renderer:hover,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-compact-video-renderer:hover,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-grid-video-renderer:hover,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-playlist-video-renderer:hover,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-reel-item-renderer:hover,
+:root:not([data-yt-hide-thumbnails="off"]) ytm-media-item:hover,
+:root:not([data-yt-hide-thumbnails="off"]) ytm-compact-video-renderer:hover,
+:root:not([data-yt-hide-thumbnails="off"]) ytm-playlist-video-renderer:hover {
+  background-color: var(--yt-spec-badge-chip-background, rgba(128, 128, 128, 0.1));
+  border-color: var(--yt-spec-20-percent-layer, rgba(128, 128, 128, 0.4)) !important;
+}
+
+/* Sidebar and playlist-panel rows sit closer together than grid cards. */
+:root:not([data-yt-hide-thumbnails="off"]) ytd-compact-video-renderer,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-watch-next-secondary-results-renderer .yt-lockup-view-model-wiz,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-watch-next-secondary-results-renderer .yt-lockup-view-model {
+  padding: 10px 12px !important;
+}
+
+:root:not([data-yt-hide-thumbnails="off"]) ytd-playlist-video-renderer {
+  margin-bottom: 6px !important;
+}
+
+:root:not([data-yt-hide-thumbnails="off"]) ytd-playlist-panel-video-renderer {
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+}
+
+/* Full-width titles that wrap cleanly to at most three lines. */
+:root:not([data-yt-hide-thumbnails="off"]) ytd-rich-grid-media #video-title,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-video-renderer #video-title,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-compact-video-renderer #video-title,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-grid-video-renderer #video-title,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-playlist-video-renderer #video-title,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-playlist-panel-video-renderer #video-title,
+:root:not([data-yt-hide-thumbnails="off"]) ytd-reel-item-renderer #video-title,
+:root:not([data-yt-hide-thumbnails="off"]) .yt-lockup-metadata-view-model-wiz__title,
+:root:not([data-yt-hide-thumbnails="off"]) .yt-lockup-metadata-view-model__title,
+:root:not([data-yt-hide-thumbnails="off"]) .shortsLockupViewModelHostOutsideMetadataEndpoint,
+:root:not([data-yt-hide-thumbnails="off"]) ytm-media-item .media-item-headline,
+:root:not([data-yt-hide-thumbnails="off"]) ytm-compact-video-renderer .compact-media-item-headline,
+:root:not([data-yt-hide-thumbnails="off"]) ytm-playlist-video-renderer .compact-media-item-headline {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 3 !important;
+  line-clamp: 3;
+  max-height: none !important;
+  overflow: hidden !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------------------ */
+/* 5. Title-only mode: hide secondary metadata inside video cards only       */
+/* ------------------------------------------------------------------------ */
+
+/* Home / subscriptions grid (classic). */
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-rich-grid-media #avatar-container,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-rich-grid-media #avatar-link,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-rich-grid-media ytd-video-meta-block,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-rich-grid-media #attributed-channel-name,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-rich-grid-media ytd-badge-supported-renderer,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-rich-grid-media #badges,
+
+/* Search results. */
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-video-renderer ytd-video-meta-block,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-video-renderer #channel-info,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-video-renderer #metadata-line,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-video-renderer .metadata-snippet-container,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-video-renderer .metadata-snippet-container-one-line,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-video-renderer #description-text,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-video-renderer ytd-badge-supported-renderer,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-video-renderer #badges,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-video-renderer ytd-expandable-metadata-renderer,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-video-renderer #expandable-metadata,
+
+/* Watch-page sidebar (classic). */
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-compact-video-renderer ytd-video-meta-block,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-compact-video-renderer .secondary-metadata,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-compact-video-renderer ytd-channel-name,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-compact-video-renderer ytd-badge-supported-renderer,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-compact-video-renderer #badges,
+
+/* Channel video grids. */
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-grid-video-renderer ytd-video-meta-block,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-grid-video-renderer #metadata-container,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-grid-video-renderer #byline-container,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-grid-video-renderer #metadata-line,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-grid-video-renderer ytd-badge-supported-renderer,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-grid-video-renderer #badges,
+
+/* Playlist page and watch-page playlist panel. */
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-playlist-video-renderer ytd-video-meta-block,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-playlist-video-renderer #byline-container,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-playlist-video-renderer #video-info,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-playlist-video-renderer ytd-channel-name,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-playlist-video-renderer ytd-badge-supported-renderer,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-playlist-video-renderer #badges,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-playlist-panel-video-renderer #byline,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-playlist-panel-video-renderer #byline-container,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-playlist-panel-video-renderer ytd-badge-supported-renderer,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-playlist-panel-video-renderer #badges,
+
+/* Classic Shorts shelf items. */
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-reel-item-renderer #metadata-line,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytd-rich-grid-slim-media #metadata-line,
+
+/* Modern lockups (home, sidebar, search, channel pages). */
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) yt-lockup-view-model .yt-lockup-metadata-view-model-wiz__avatar,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) yt-lockup-view-model .yt-lockup-metadata-view-model__avatar,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) yt-lockup-view-model .yt-lockup-metadata-view-model-wiz__metadata,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) yt-lockup-view-model .yt-lockup-metadata-view-model__metadata,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) yt-lockup-metadata-view-model yt-content-metadata-view-model,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) yt-lockup-metadata-view-model yt-decorated-avatar-view-model,
+
+/* Shorts lockups: hide only the view-count subhead, never the title link. */
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytm-shorts-lockup-view-model .shortsLockupViewModelHostMetadataSubhead,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytm-shorts-lockup-view-model-v2 .shortsLockupViewModelHostMetadataSubhead,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytm-shorts-lockup-view-model .shortsLockupViewModelHostInlineMetadataSubhead,
+
+/* Mobile (m.youtube.com) cards. */
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytm-media-item ytm-channel-thumbnail-with-link-renderer,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytm-media-item ytm-badge-and-byline-renderer,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytm-video-with-context-renderer ytm-channel-thumbnail-with-link-renderer,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytm-video-with-context-renderer ytm-badge-and-byline-renderer,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytm-compact-video-renderer ytm-badge-and-byline-renderer,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytm-compact-video-renderer .compact-media-item-byline,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytm-playlist-video-renderer ytm-badge-and-byline-renderer,
+:root:not([data-yt-hide-thumbnails="off"]):not([data-yt-title-only="off"]) ytm-playlist-video-renderer .compact-media-item-byline {
+  display: none !important;
+}

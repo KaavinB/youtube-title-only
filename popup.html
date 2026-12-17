@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <title>YouTube Title Only</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="popup-header">
+        <div class="brand">
+          <img class="brand-icon" src="icons/icon48.png" alt="" width="24" height="24" />
+          <h1 class="brand-title">YouTube Title Only</h1>
+        </div>
+        <span id="status-badge" class="status-badge" data-state="active" role="status">Active</span>
+      </header>
+
+      <section class="settings" aria-label="Settings">
+        <label class="setting" for="toggle-enabled">
+          <span class="setting-text">
+            <span id="toggle-enabled-label" class="setting-title">Hide thumbnails</span>
+            <span id="toggle-enabled-desc" class="setting-subtitle">Show titles instead of preview images</span>
+          </span>
+          <input
+            id="toggle-enabled"
+            class="switch"
+            type="checkbox"
+            role="switch"
+            aria-labelledby="toggle-enabled-label"
+            aria-describedby="toggle-enabled-desc"
+            checked
+            disabled
+          />
+        </label>
+
+        <label class="setting" for="toggle-title-only">
+          <span class="setting-text">
+            <span id="toggle-title-only-label" class="setting-title">Title only</span>
+            <span id="toggle-title-only-desc" class="setting-subtitle">Hide channel, views &amp; extra details</span>
+          </span>
+          <input
+            id="toggle-title-only"
+            class="switch"
+            type="checkbox"
+            role="switch"
+            aria-labelledby="toggle-title-only-label"
+            aria-describedby="toggle-title-only-desc"
+            checked
+            disabled
+          />
+        </label>
+      </section>
+
+      <p class="note">Changes apply instantly to every open YouTube tab — no reload needed.</p>
+    </main>
+
+    <script src="state.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
